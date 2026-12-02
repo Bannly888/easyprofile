@@ -9,7 +9,7 @@
   "heading": "专注 AI 与企业级产品的 UI/UX 设计师",
   "intro": "在皓量科技负责企业内部 AI 产品、数据平台、协作 APP 与 OA 系统的 UI/UX 设计，覆盖需求拆解、交互与视觉设计，到推动开发还原的完整链路。从 0 搭建数据平台的视觉风格体系与组件库，并将 AIGC 工具用于视觉资产的日常产出。",
   "nav": [
-    { "id": "home", "label": "首页", "href": "/" },
+    { "id": "home", "label": "关于我", "href": "/" },
     { "id": "projects", "label": "项目", "href": "/projects" },
     { "id": "cv", "label": "简历", "href": "/cv" }
   ],
