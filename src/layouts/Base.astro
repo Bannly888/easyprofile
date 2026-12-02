@@ -1,0 +1,65 @@
+---
+import GoogleAnalytics from "../components/GoogleAnalytics.astro";
+import Sidebar from "../components/Sidebar.astro";
+import { SITE_DESCRIPTION, SITE_TITLE } from "../config";
+import "@fontsource/sora/400.css";
+import "@fontsource/sora/500.css";
+import "@fontsource/sora/600.css";
+import "@fontsource/sora/700.css";
+import "@fontsource/noto-sans-sc/400.css";
+import "@fontsource/noto-sans-sc/500.css";
+import "@fontsource/noto-sans-sc/700.css";
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  active?: "home" | "projects" | "cv";
+}
+
+const { title = SITE_TITLE, description = SITE_DESCRIPTION, active } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL("/assets/og.jpg", Astro.site);
+const analytics = import.meta.env.PUBLIC_VERCEL_ANALYTICS === "true";
+---
+
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#0e0e10" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+  </head>
+  <body>
+    <a class="skip-link" href="#page-content">跳到主要内容</a>
+    <div class="site-shell">
+      <Sidebar active={active} />
+      <div class="site-main">
+        <slot />
+      </div>
+    </div>
+    {analytics && (
+      <script>
+        import { inject } from "@vercel/analytics";
+        import { injectSpeedInsights } from "@vercel/speed-insights";
+        inject();
+        injectSpeedInsights();
+      </script>
+    )}
+    <GoogleAnalytics />
+  </body>
+</html>

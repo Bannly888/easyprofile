@@ -1,0 +1,19 @@
+---
+import Base from "../../layouts/Base.astro";
+import HorizontalCard from "../../components/HorizontalCard.astro";
+import { PROJECTS, SITE_DESCRIPTION } from "../../config";
+import { site } from "../../lib/site";
+---
+
+<Base title={`精选项目 | ${site.name}`} description={SITE_DESCRIPTION} active="projects">
+  <main class="page" id="page-content">
+    <header class="page-header">
+      <p class="eyebrow">SELECTED WORK</p>
+      <h1>精选项目</h1>
+      <p>{SITE_DESCRIPTION}</p>
+    </header>
+    <div class="project-list">
+      {PROJECTS.map((project) => <HorizontalCard project={project} headingLevel="h2" />)}
+    </div>
+  </main>
+</Base>

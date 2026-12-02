@@ -1,0 +1,19 @@
+---
+import Base from "../layouts/Base.astro";
+import TimeLine from "../components/TimeLine.astro";
+import { site } from "../lib/site";
+---
+
+<Base title={`简历 | ${site.name}`} description={`${site.name}的工作经历与设计成果`} active="cv">
+  <main class="page" id="page-content">
+    <header class="page-header">
+      <p class="eyebrow">RESUME</p>
+      <h1>简历</h1>
+    </header>
+    <TimeLine items={site.experience} />
+    <a class="button button-primary resume-button" href={site.resume} download>
+      下载简历 PDF
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v9m-4-4 4 4 4-4M4 15h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </main>
+</Base>

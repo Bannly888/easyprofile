@@ -1,0 +1,16 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../lib/site";
+---
+
+<Base title={`页面不存在 | ${site.name}`}>
+  <main class="page not-found" id="page-content">
+    <p class="eyebrow">404</p>
+    <h1>页面不存在</h1>
+    <p>你访问的页面不存在或已被移动，回到首页继续浏览吧。</p>
+    <a class="button button-primary" href="/">
+      返回首页
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </main>
+</Base>

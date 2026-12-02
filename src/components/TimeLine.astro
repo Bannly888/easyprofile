@@ -1,0 +1,29 @@
+---
+interface Experience {
+  company: string;
+  role: string;
+  period: string;
+  points: string[];
+}
+
+interface Props {
+  items: Experience[];
+}
+
+const { items } = Astro.props;
+---
+
+<ol class="timeline">
+  {items.map((item) => (
+    <li class="timeline-item">
+      <span class="timeline-marker" aria-hidden="true"></span>
+      <div class="timeline-heading">
+        <h2>{item.company} · {item.role}</h2>
+        <span class="timeline-period">{item.period}</span>
+      </div>
+      <ul class="timeline-points">
+        {item.points.map((point) => <li>{point}</li>)}
+      </ul>
+    </li>
+  ))}
+</ol>

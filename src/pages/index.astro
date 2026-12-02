@@ -1,0 +1,44 @@
+---
+import Base from "../layouts/Base.astro";
+import HorizontalCard from "../components/HorizontalCard.astro";
+import { PROJECTS } from "../config";
+import { site } from "../lib/site";
+---
+
+<Base active="home">
+  <main class="page home-page" id="page-content">
+    <section class="intro-section" aria-labelledby="intro-title">
+      <p class="eyebrow">{site.role} · {site.location}</p>
+      <h1 id="intro-title">{site.heading}</h1>
+      <p class="intro-copy">{site.intro}</p>
+      <div class="button-group">
+        <a class="button button-primary" href="/projects">
+          查看项目
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="button button-secondary" href={site.resume} download>
+          下载简历
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v9m-4-4 4 4 4-4M4 15h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+      <ul class="stats-list" aria-label="核心成果">
+        {site.stats.map((stat) => (
+          <li class="stat-item">
+            <strong>{stat.value}</strong>
+            <span>{stat.label}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="home-projects" aria-labelledby="home-projects-title">
+      <div class="section-heading">
+        <p class="eyebrow">SELECTED WORK</p>
+        <h2 id="home-projects-title">精选项目</h2>
+      </div>
+      <div class="project-list">
+        {PROJECTS.map((project) => <HorizontalCard project={project} />)}
+      </div>
+    </section>
+  </main>
+</Base>

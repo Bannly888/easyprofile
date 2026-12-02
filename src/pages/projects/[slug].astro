@@ -1,0 +1,31 @@
+---
+import PostLayout from "../../layouts/PostLayout.astro";
+import { getProjects } from "../../lib/site";
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project, index) => ({
+    params: { slug: project.id },
+    props: { project, next: projects[index + 1] ?? null },
+  }));
+}
+
+const { project, next } = Astro.props;
+const p = project.data;
+const hasBody = Boolean(project.body?.trim());
+---
+
+<PostLayout title={p.title} description={p.description} pubDate={p.pubDate} heroImage={p.heroImage}>
+  {hasBody && <div class="post-content" set:html={project.rendered?.html} />}
+  {next && (
+    <nav class="next-project" aria-label="下一个项目">
+      <a class="next-card" href={`/projects/${next.id}`}>
+        <span>
+          <small>下一个项目</small>
+          <strong>{next.data.title}</strong>
+        </span>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </nav>
+  )}
+</PostLayout>

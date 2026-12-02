@@ -1,0 +1,38 @@
+---
+interface Props {
+  project: {
+    title: string;
+    desc: string;
+    badge: string;
+    tags: readonly string[];
+    url: string;
+    image: string;
+    imageAlt: string;
+  };
+  headingLevel?: "h2" | "h3";
+}
+
+const { project, headingLevel = "h3" } = Astro.props;
+const Heading = headingLevel;
+---
+
+<article class="project-card">
+  <a class="project-card-link" href={project.url} aria-label={`查看项目：${project.title}`}>
+    <div class="project-card-media">
+      <img src={project.image} alt={project.imageAlt} loading="lazy" decoding="async" />
+    </div>
+    <div class="project-card-content">
+      <div class="project-card-topline">
+        <span class="project-badge">{project.badge}</span>
+        <svg class="project-card-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 18 18 6M8 6h10v10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <Heading class="project-card-title">{project.title}</Heading>
+      <p class="project-card-desc">{project.desc}</p>
+      <ul class="project-tags" aria-label="项目标签">
+        {project.tags.map((tag) => <li>{tag}</li>)}
+      </ul>
+    </div>
+  </a>
+</article>
