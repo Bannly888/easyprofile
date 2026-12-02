@@ -10,7 +10,7 @@ const year = new Date().getFullYear();
 ---
 
 <header class="mobile-header">
-  <a class="mobile-brand" href="/" aria-label={`${site.name}，返回首页`}>
+  <a class="mobile-brand" href="/" aria-label={`${site.name}，返回关于我`}>
     <span>{site.name}</span>
     <small>{site.role}</small>
   </a>
@@ -28,7 +28,7 @@ const year = new Date().getFullYear();
 <div class="sidebar-backdrop" data-menu-backdrop aria-hidden="true"></div>
 <aside class="sidebar" id="sidebar-panel" aria-label="个人资料与站点导航">
   <div class="sidebar-main">
-    <a class="profile" href="/" aria-label={`${site.name}，返回首页`}>
+    <a class="profile" href="/" aria-label={`${site.name}，返回关于我`}>
       <img class="profile-avatar" src={site.avatar} alt={`${site.name}的头像`} width="112" height="112" />
       <span class="profile-name">{site.name}</span>
       <span class="profile-role">{site.role}</span>
